@@ -1,0 +1,16 @@
+{
+  "provider": "gemini",
+  "api_key": "",
+  "model": "gemini-3.1-flash-lite",
+  "ollama_url": "http://localhost:11434",
+  "ollama_model": "qwen2.5:0.5b",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "elevenlabs_api_key": "",
+  "user_title": "",
+  "wake_word_enabled": true,
+  "tiktok_username": "your_tiktok_username",
+  "tiktok_context": "",
+  "tiktok_auto_reply": true,
+  "tiktok_read_gifts": true,
+  "euler_api_key": ""
+}

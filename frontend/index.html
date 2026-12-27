@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.O.R.A. // NEURAL OMNISCIENT ROBOTIC ASSISTANT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/hud.css?v=38.0" />
+</head>
+<body class="theme-standard portrait-mode">
+
+  <!-- Background Grid & Scanlines -->
+  <div class="hud-bg-grid"></div>
+  <div class="hud-scanlines"></div>
+  <div class="hud-vignette"></div>
+
+  <!-- 0% - 100% SYSTEM INITIALIZATION OVERLAY -->
+  <div id="boot-overlay" class="boot-overlay">
+    <div class="boot-box">
+      <div class="boot-subtitle">NEURAL OMNISCIENT ROBOTIC ASSISTANT // ARCHITECTURE v11.0</div>
+      <h1 class="boot-title">N.O.R.A.</h1>
+      <p class="boot-desc">5D CYAN ANDROID AVATAR // AI INTERACTIVE LIVE HOST</p>
+
+      <div class="boot-progress-panel">
+        <div class="boot-percent-row">
+          <span id="boot-stage-label" class="boot-stage-label">SYSTEM STANDBY — INITIALIZING N.O.R.A. CORE</span>
+          <span id="boot-percent-num" class="boot-percent-num">0%</span>
+        </div>
+        <div class="boot-bar-outer">
+          <div id="boot-bar-fill" class="boot-bar-fill" style="width: 0%"></div>
+        </div>
+        <div id="boot-checklist" class="boot-checklist">
+          <div class="boot-log-line">&gt; VERIFYING N.O.R.A. NEURAL SUBSYSTEMS...</div>
+        </div>
+      </div>
+
+      <button id="btn-init-hud" class="btn-cyber-init">
+        <span class="btn-bracket">[</span> INITIALIZE N.O.R.A. INTERFACE (0% → 100%) <span class="btn-bracket">]</span>
+      </button>
+      <div class="boot-hint">5D Articulated Cyan Android Head · Deep Comprehensive Answers</div>
+    </div>
+  </div>
+
+  <!-- TOP EXECUTIVE HEADER BAR -->
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <div class="brand-stack">
+          <span class="brand-code">N.O.R.A.</span>
+          <span class="brand-sub">AI Interactive Host</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button id="btn-open-settings" class="icon-btn settings-trigger" title="Configure Neural Engine & Voice Profile">
+        CONFIGURATION
+      </button>
+    </div>
+  </header>
+
+  <!-- CLEAN FULL-WIDTH HOLOGRAPHIC STAGE -->
+  <main class="hud-cockpit cockpit-clean">
+
+    <!-- PRIMARY HOLOGRAPHIC ARENA -->
+    <section class="hud-center">
+
+      <!-- 5D LIVING CYAN ROBOT HEAD STAGE -->
+      <div class="avatar-stage" id="arc-stage">
+        <div class="bio-bracket tl"></div>
+        <div class="bio-bracket tr"></div>
+        <div class="bio-bracket bl"></div>
+        <div class="bio-bracket br"></div>
+
+        <!-- SPEECH BUBBLE ABOVE NORA (REVEALS WORDS ONE BY ONE) -->
+        <div id="nora-speech-bubble" class="nora-speech-bubble hidden" aria-live="polite">
+          <div id="nora-speech-bubble-text" class="nora-speech-bubble-text"></div>
+        </div>
+
+        <!-- 60fps HTML5 Canvas rendering 5D Articulated Cyan Android Head -->
+        <canvas id="arc-canvas" width="760" height="520"></canvas>
+
+        <!-- Bottom Status Pill (klik untuk buka kontrol TikTok Live) -->
+        <div id="avatar-status-bar" class="avatar-status-bar" title="Klik untuk buka kontrol TikTok Live (@username & Connect)">
+          <span class="core-label">N.O.R.A.</span>
+          <span id="hud-state-badge" class="core-state">STANDBY</span>
+          <span id="hud-substate" class="core-substate">TIKTOK LIVE · KLIK UNTUK KONEK</span>
+        </div>
+      </div>
+
+      <!-- DYNAMIC HOLOGRAPHIC SKILL VISUALIZATION DECK (Weather, World Atlas, Market Terminal, Geo-Radar, Dossier) -->
+      <div id="visual-skill-deck" class="visual-skill-deck hidden">
+        <div class="vsd-header">
+          <div class="vsd-title-wrap">
+            <span id="vsd-badge" class="vsd-badge">LIVE WEATHER // METEOROLOGY</span>
+            <span id="vsd-title" class="vsd-title">ATMOSPHERIC &amp; DOPPLER RADAR TELEMETRY</span>
+          </div>
+          <div class="vsd-meta-wrap">
+            <span id="vsd-meta" class="vsd-meta">LIVE FEED</span>
+            <button id="btn-close-vsd" class="vsd-close" title="Minimize Visual Module">✕</button>
+          </div>
+        </div>
+        <div id="vsd-content" class="vsd-content"></div>
+      </div>
+
+      <!-- TIKTOK LIVE AI HOST CONTROL DECK -->
+      <div id="tiktok-live-deck" class="tiktok-live-deck hidden">
+        <div class="tt-deck-head">
+          <div class="tt-head-left">
+            <span id="tt-status-dot" class="tt-dot"></span>
+            <span class="tt-title">TIKTOK LIVE AI HOST // N.O.R.A.</span>
+            <span id="tt-status-text" class="tt-status-badge">OFFLINE</span>
+          </div>
+          <div class="tt-head-stats">
+            <span id="tt-stats-text">KOMEN: 0 · GIFT: 0 · DIJAWAB: 0</span>
+            <button id="btn-tiktok-stream-mode" class="mini-action-btn" title="Mode Bersih OBS / TikTok LIVE Studio (ESC untuk kembali)">OBS VIEW</button>
+            <button id="btn-close-tiktok" class="vsd-close" title="Tutup Panel TikTok Live">✕</button>
+          </div>
+        </div>
+        <div class="tt-controls-grid">
+          <input type="text" id="tt-username" class="cyber-input tt-input-user" placeholder="@username_tiktok atau link live (mis. @nama_akun)" />
+          <input type="text" id="tt-context" class="cyber-input tt-input-ctx" placeholder="Topik / Info Produk Live (opsional, mis: Jual Kopi Gayo 85rb)" />
+          <button id="btn-tiktok-connect" class="btn-primary tt-btn">CONNECT LIVE</button>
+          <button id="btn-tiktok-stop" class="btn-secondary tt-btn hidden">STOP LIVE</button>
+        </div>
+        <div id="tt-live-msg" class="tt-live-msg">Masukkan @username TikTok lalu klik CONNECT LIVE (boleh klik sebelum atau sesudah Go LIVE).</div>
+        <div class="tt-euler-row">
+          <input type="password" id="tt-euler-key" class="cyber-input" autocomplete="off" placeholder="Euler API Key (mulai euler_...) — opsional, hilangkan limit 25 menit" />
+          <button id="btn-tiktok-apply-key" class="mini-action-btn tt-key-btn" title="Simpan Euler API Key dan langsung sambung ulang">PAKAI KEY</button>
+          <a href="https://www.eulerstream.com" target="_blank" rel="noopener" class="mini-action-btn tt-key-link" title="Daftar gratis di eulerstream.com untuk membuat API Key">KEY GRATIS ↗</a>
+        </div>
+        <div class="tt-subcontrols">
+          <label class="tt-check"><input type="checkbox" id="tt-auto-reply" checked /> Auto-Jawab Suara</label>
+          <label class="tt-check"><input type="checkbox" id="tt-read-gifts" checked /> Baca Gift</label>
+          <div class="tt-sim-btns">
+            <input type="text" id="tt-sim-input" class="cyber-input tt-sim-input" placeholder="Simulasi komen penonton..." />
+            <button id="btn-tiktok-test-comment" class="mini-action-btn">TEST KOMEN</button>
+            <button id="btn-tiktok-test-gift" class="mini-action-btn">TEST GIFT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE VOICE CAPTION & MUTE BAR -->
+      <div class="command-deck">
+        <div id="live-transcript-bar" class="live-transcript-bar">
+          <span class="mic-indicator" id="mic-dot"></span>
+          <span id="live-transcript-text">Mikrofon nonaktif — mode siaran &amp; komentar live aktif.</span>
+        </div>
+
+        <button id="btn-stop-speech" class="btn-mute" title="Stop Current Voice Output">
+          MUTE
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- NEURAL ENGINE & VOICE CONFIGURATION MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>N.O.R.A. // NEURAL ENGINE &amp; VOICE CONFIGURATION</h2>
+        <button id="btn-close-settings" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>PRIMARY AI ENGINE</label>
+          <select id="cfg-provider" class="cyber-select">
+            <option value="ollama">Hybrid Deep Neural + Local Ollama Engine (Default)</option>
+            <option value="hybrid_free">Cloud Deep Synthesis Engine (Zero API Key)</option>
+            <option value="groq">Groq Cloud API (llama-3.3-70b-versatile)</option>
+            <option value="gemini">Google Gemini API (gemini-3.5-flash)</option>
+            <option value="anthropic">Anthropic Claude API (claude-3-5-sonnet-latest)</option>
+            <option value="openai">OpenAI API (gpt-4o-mini)</option>
+            <option value="builtin">Deterministic Workstation &amp; Knowledge Mode</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="group-api-key">
+          <label>CLOUD API KEY (OPTIONAL — FOR GEMINI / CLAUDE / GROQ / OPENAI)</label>
+          <input type="password" id="cfg-api-key" class="cyber-input" placeholder="Enter Gemini, Claude, Groq, or OpenAI API Key..." />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>N.O.R.A. VOICE PROFILE (GEMINI GRATIS / ELEVENLABS / EDGE-TTS)</label>
+            <select id="cfg-voice" class="cyber-select">
+              <option value="gemini:Sulafat">N.O.R.A. Gemini Sulafat (Gratis · Hangat &amp; Natural mirip Sarah)</option>
+              <option value="gemini:Aoede">N.O.R.A. Gemini Aoede (Gratis · Santai &amp; Luwes)</option>
+              <option value="gemini:Leda">N.O.R.A. Gemini Leda (Gratis · Ceria &amp; Energik)</option>
+              <option value="gemini:Zephyr">N.O.R.A. Gemini Zephyr (Gratis · Jernih &amp; Profesional)</option>
+              <option value="en-US-AvaMultilingualNeural">N.O.R.A. Ava Neural (100% Gratis Unlimited · Ekspresif Hangat)</option>
+              <option value="en-US-EmmaMultilingualNeural">N.O.R.A. Emma Neural (100% Gratis Unlimited · Ceria Natural)</option>
+              <option value="elevenlabs:I7sakys8pBZ1Z5f0UhT9">N.O.R.A. Putri Maharani (ElevenLabs Indonesian Wanita)</option>
+              <option value="elevenlabs:EXAVITQu4vr4xnSDxMaL">N.O.R.A. Sarah (ElevenLabs Female Multilingual)</option>
+              <option value="elevenlabs:21m00Tcm4TlvDq8ikWAM">N.O.R.A. Rachel (ElevenLabs Female Multilingual)</option>
+              <option value="id-ID-GadisNeural">N.O.R.A. Gadis (Bahasa Indonesia Wanita — Luwes)</option>
+              <option value="id-ID-ArdiNeural">N.O.R.A. Ardi (Bahasa Indonesia Pria — ArdiNeural)</option>
+              <option value="en-US-AriaNeural">N.O.R.A. Aria (English Female — AriaNeural)</option>
+              <option value="en-US-AvaNeural">N.O.R.A. Ava (English Female — AvaNeural)</option>
+              <option value="en-GB-SoniaNeural">N.O.R.A. Sonia (British Female — SoniaNeural)</option>
+              <option value="en-GB-RyanNeural">N.O.R.A. Prime (British Male — RyanNeural)</option>
+              <option value="en-US-AndrewMultilingualNeural">N.O.R.A. Deep (Multilingual Male — AndrewNeural)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ELEVENLABS API KEY (PUTRI MAHARANI VOICE)</label>
+            <input type="password" id="cfg-elevenlabs-key" class="cyber-input" placeholder="Paste ElevenLabs xi-api-key..." />
+            <small id="elevenlabs-status-hint" style="display:block;margin-top:4px;font-size:0.72rem;color:#93c5fd;"></small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>FORM OF ADDRESS (OPTIONAL)</label>
+            <input type="text" id="cfg-title" class="cyber-input" value="" placeholder="Leave blank for no title" />
+          </div>
+        </div>
+
+        <div class="form-row" id="group-ollama">
+          <div class="form-group">
+            <label>LOCAL OLLAMA ENDPOINT</label>
+            <input type="text" id="cfg-ollama-url" class="cyber-input" value="http://localhost:11434" />
+          </div>
+          <div class="form-group">
+            <label>LOCAL OLLAMA MODEL</label>
+            <input type="text" id="cfg-ollama-model" class="cyber-input" value="qwen2.5:0.5b" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-open-tiktok-deck" class="btn-secondary">TIKTOK LIVE STUDIO</button>
+        <button id="btn-test-voice" class="btn-secondary">TEST NORA VOICE</button>
+        <button id="btn-save-settings" class="btn-primary">APPLY CONFIGURATION</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/sfx.js?v=38.0"></script>
+  <script src="/js/hud_core.js?v=38.0"></script>
+  <script src="/js/app.js?v=38.0"></script>
+</body>
+</html>
