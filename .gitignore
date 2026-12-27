@@ -1,0 +1,26 @@
+# Konfigurasi rahasia & API key
+backend/jarvis_config.json
+
+# Python environment & bytecode cache
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Cache audio TTS lokal
+backend/.tts_disk_cache/
+
+# Memori runtime & cache pengetahuan
+backend/jarvis_memory.json
+backend/jarvis_history.json
+backend/nora_longterm_memory.json
+backend/nora_self_lessons.json
+backend/tiktok_viewer_memory.json
+backend/world_knowledge_cache.json
+
+# File sistem & log
+.DS_Store
+Thumbs.db
+*.log
